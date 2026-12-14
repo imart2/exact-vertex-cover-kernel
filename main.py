@@ -157,16 +157,18 @@ def mcq_alpha(adj, mask, relabel):
 
     def expand(depth, ordered, colours):
         nonlocal best
+        complement_local = complement
+        bits_local = BITS
         for i in range(len(ordered) - 1, -1, -1):
             if depth + colours[i] <= best:
                 return
             vertex = ordered[i]
-            neighbours = complement[vertex]
+            neighbours = complement_local[vertex]
             new_candidates = 0
             for j in range(i):
                 other = ordered[j]
-                if neighbours & BITS[other]:
-                    new_candidates |= BITS[other]
+                if neighbours & bits_local[other]:
+                    new_candidates |= bits_local[other]
             if new_candidates:
                 new_ordered, new_colours = colour_sort(new_candidates)
                 expand(depth + 1, new_ordered, new_colours)
